@@ -9,6 +9,8 @@
     "start": "NODE_ENV=production bun src/index.ts"
   },
   "dependencies": {
+    "@rive-app/react-canvas": "^4.28.3",
+    "motion": "^12.38.0",
     "react": "^19",
     "react-dom": "^19"
   },
