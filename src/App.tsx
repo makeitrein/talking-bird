@@ -1,22 +1,32 @@
-import { APITester } from "./APITester";
+import { useState } from "react";
+import { TalkingBird } from "./TalkingBird";
+import dictation from "./dictation.mp3" with { type: "file" };
 import "./index.css";
 
-import logo from "./logo.svg";
-import reactLogo from "./react.svg";
+const DEFAULT_AUDIO = dictation;
 
 export function App() {
-  return (
-    <div className="app">
-      <div className="logo-container">
-        <img src={logo} alt="Bun Logo" className="logo bun-logo" />
-        <img src={reactLogo} alt="React Logo" className="logo react-logo" />
-      </div>
+  const [src, setSrc] = useState<string>(DEFAULT_AUDIO);
 
-      <h1>Bun + React</h1>
-      <p>
-        Edit <code>src/App.tsx</code> and save to test HMR
-      </p>
-      <APITester />
+  function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSrc(URL.createObjectURL(file));
+  }
+
+  return (
+    <div className="app" style={{ textAlign: "center", padding: 24 }}>
+      <h1>Talking Bird</h1>
+      <TalkingBird src={src} />
+      <div style={{ marginTop: 24, display: "grid", gap: 8, justifyItems: "center" }}>
+        <label style={{ fontSize: 14, opacity: 0.75 }}>
+          Or load your own file:&nbsp;
+          <input type="file" accept="audio/*" onChange={onFile} />
+        </label>
+        <code style={{ fontSize: 12, opacity: 0.5, maxWidth: 480, wordBreak: "break-all" }}>
+          {src}
+        </code>
+      </div>
     </div>
   );
 }
